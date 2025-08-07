@@ -1,26 +1,141 @@
-# Node.js Server Example
+# Node.js Blog API
 
-This is a simple Node.js server example that runs on port 4001.
+This is a Node.js-based RESTful API for a simple blog platform. It supports user registration, authentication (with JWT), blog creation, updates, likes, comments, image upload (AWS S3), and basic testing setup.
 
-## Getting Started
+---
 
-### Prerequisites
+## 📦 Tech Stack
 
-- Node.js: Make sure you have Node.js installed on your machine. You can download it from [https://nodejs.org/](https://nodejs.org/).
+- **Node.js**
+- **Express**
+- **MongoDB + Mongoose**
+- **JWT Authentication**
+- **AWS S3 (via aws-sdk)**
+- **Multer** for file uploads
+- **Mocha & Chai** for testing
 
-### Installation
+---
 
-1. Clone the repository:
+## 🚀 Features
 
-   ```bash
-   git clone https://github.com/Priyankasuradkar-21/Blog-and-post
-   git checkout master
-   
-2. Setup the project
-    npm i 
-    npm test 
-    nodemon
+- ✅ User Registration & Login with Password Hashing
+- ✅ JWT Token-Based Authentication
+- ✅ Blog Creation with Image Upload to S3
+- ✅ Blog Update (Title, Description, Image, Like, Comment)
+- ✅ Blog Deletion & Retrieval (Single / All)
+- ✅ User Profile Management
+- ✅ MongoDB In-Memory Setup for Testing
 
-# Please remember to run the project we need .env File, for security reasons I cannot expose my .env file
+---
 
+## 🛠️ Setup Instructions
 
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/priyanka-suradkar/nodejs-blog-api.git
+cd nodejs-blog-api
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Setup Environment Variables
+
+Create a `.env` file in the root folder with the following keys:
+
+```env
+PORT=4001
+MONGO_URI=<your MongoDB connection string>
+SECRET_JWT_KEY=<your secret JWT key>
+AWS_ACCESS_KEY_ID=<your AWS access key>
+AWS_SECRET_ACCESS_KEY=<your AWS secret>
+AWS_BUCKET_NAME=<your bucket name>
+AWS_REGION=<your region>
+```
+
+> 🚫 **Do not commit your .env file to GitHub.**
+
+### 4. Start the server
+
+```bash
+npm start
+```
+
+The server will run on: `http://localhost:4001/`
+
+---
+
+## ✅ API Endpoints
+
+### 👤 User APIs
+| Method | Endpoint           | Description             |
+|--------|--------------------|-------------------------|
+| POST   | `/register`        | User registration       |
+| POST   | `/login`           | User login              |
+| GET    | `/user`            | Get user details        |
+| PUT    | `/user`            | Update user profile     |
+| DELETE | `/user`            | Delete user account     |
+
+### 📝 Blog APIs
+| Method | Endpoint           | Description                  |
+|--------|--------------------|------------------------------|
+| POST   | `/blog`            | Create a new blog            |
+| PUT    | `/blog`            | Update a blog                |
+| GET    | `/blog/:id`        | Get single blog              |
+| GET    | `/blogs`           | Get all blogs by user        |
+| DELETE | `/blog/:id`        | Delete a blog                |
+
+> ✅ All routes (except `/register` & `/login`) are protected with JWT auth.
+
+---
+
+## 🧪 Testing
+
+This project includes Mocha and Chai for unit testing:
+
+```bash
+npm test
+```
+
+It uses `mongodb-memory-server` for fast in-memory testing.
+
+---
+
+## 📁 Project Structure
+
+```
+├── controller/
+│   ├── blogController.js
+│   └── userController.js
+├── database/
+│   ├── mongoDB.js
+│   └── testingDB.js
+├── routes/
+│   ├── blogRouter.js
+│   └── userRouter.js
+├── utils/
+│   ├── imageUploader.js
+│   └── validations.js
+├── modals/
+│   ├── Blog.js
+│   └── User.js
+├── index.js
+└── .env (excluded)
+```
+
+---
+
+## 📬 Contact
+
+Made with ❤️ by [Your Name]  
+Feel free to connect or contribute!
+
+---
+
+## 📜 License
+
+This project is licensed under the MIT License.
